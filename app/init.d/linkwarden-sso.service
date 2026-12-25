@@ -1,0 +1,22 @@
+[Unit]
+Description=Linkwarden Bookmark Hub
+After=network.target
+
+[Service]
+Type=simple
+User=linkwarden-sso
+Group=linkwarden-sso
+ExecStart=/usr/local/linkwarden-sso/bin/linkwarden-sso
+Environment=DATA_DIR=/usr/local/linkwarden-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/linkwarden-sso/data /usr/local/linkwarden-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
