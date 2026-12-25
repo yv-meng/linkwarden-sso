@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/local/linkwarden-sso/bin/gateway_server.py --app linkwarden-sso --adapter linkwarden
